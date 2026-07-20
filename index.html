@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TravelMate — Corporate Employee Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================= SPLASH SCREEN ================= -->
+<section id="splash" class="screen splash">
+  <div class="splash-bg">
+    <div class="route-line"></div>
+    <svg class="bus-svg" viewBox="0 0 240 100" aria-hidden="true">
+      <rect x="10" y="30" width="190" height="50" rx="10" fill="url(#busGrad)"/>
+      <rect x="20" y="40" width="30" height="22" rx="3" fill="#0A1F3D" opacity="0.85"/>
+      <rect x="58" y="40" width="30" height="22" rx="3" fill="#0A1F3D" opacity="0.85"/>
+      <rect x="96" y="40" width="30" height="22" rx="3" fill="#0A1F3D" opacity="0.85"/>
+      <rect x="134" y="40" width="30" height="22" rx="3" fill="#0A1F3D" opacity="0.85"/>
+      <rect x="10" y="30" width="190" height="8" rx="4" fill="#C6A15B"/>
+      <circle cx="55" cy="82" r="12" fill="#12233D" stroke="#C6A15B" stroke-width="3"/>
+      <circle cx="165" cy="82" r="12" fill="#12233D" stroke="#C6A15B" stroke-width="3"/>
+      <defs>
+        <linearGradient id="busGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#0F2B54"/>
+          <stop offset="1" stop-color="#173B70"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <p class="brand-mark">TRAVEL<span>MATE</span></p>
+    <p class="brand-tag">Corporate Journeys, Curated.</p>
+    <div class="loader"><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<!-- ================= NAVBAR (shown after splash) ================= -->
+<nav id="navbar" class="navbar hidden">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand" data-nav="landing">Travel<span>Mate</span></a>
+    <div class="nav-links">
+      <a href="#" data-nav="landing">Home</a>
+      <a href="#" data-nav="about">About</a>
+      <a href="#" data-nav="destinations">Destinations</a>
+      <a href="#" data-nav="dashboard" class="auth-only hidden">Dashboard</a>
+      <a href="#" data-nav="profile" class="auth-only hidden">Profile</a>
+      <a href="#" id="themeToggleBtn" class="theme-toggle" title="Toggle theme">🌙</a>
+      <a href="#" data-nav="login" class="guest-only btn-nav">Employee Login</a>
+      <a href="#" id="logoutBtn" class="auth-only hidden btn-nav">Logout</a>
+    </div>
+    <button class="nav-burger" id="navBurger">☰</button>
+  </div>
+</nav>
+
+<main id="app">
+
+<!-- ================= LANDING PAGE ================= -->
+<section id="landing" class="screen">
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Enterprise Travel Platform · India</p>
+      <h1>Corporate travel,<br>booked like business —<br><em>not a holiday.</em></h1>
+      <p class="hero-sub">TravelMate plans, prices, and documents your team's offsite in minutes: destination, vehicle, hotel, food and GST-ready invoice, all in one flow.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn btn-gold" data-nav="login">Employee Login</a>
+        <a href="#" class="btn btn-ghost" data-nav="destinations">Explore Destinations</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="statDest">40+</strong><span>India Destinations</span></div>
+        <div><strong>9</strong><span>Corporate Partners</span></div>
+        <div><strong id="statBookings">1,240+</strong><span>Bookings Completed</span></div>
+        <div><strong>4.8/5</strong><span>Employee Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="route-card">
+        <div class="route-dot start"></div>
+        <div class="route-path"></div>
+        <div class="route-dot end"></div>
+        <p class="route-from">Office HQ</p>
+        <p class="route-to">Offsite Destination</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section features">
+    <p class="eyebrow center">Why Teams Use TravelMate</p>
+    <h2 class="section-title center">Everything HR and Admin teams need</h2>
+    <div class="card-grid">
+      <div class="feature-card">
+        <div class="fc-icon">01</div>
+        <h3>Verified Corporate Access</h3>
+        <p>Login restricted to registered corporate email domains — no personal bookings, no leakage.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">02</div>
+        <h3>Live Package Pricing</h3>
+        <p>Vehicle, hotel and food costs recalculate instantly as your headcount and trip days change.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">03</div>
+        <h3>GST-Ready Invoicing</h3>
+        <p>Every booking generates a downloadable invoice with GST breakup and transaction records.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">04</div>
+        <h3>Admin Oversight</h3>
+        <p>A dedicated admin dashboard tracks bookings, cancellations, revenue and popular routes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stats-band">
+    <div class="stats-band-inner">
+      <div><strong>40+</strong><span>Destinations across 4 categories</span></div>
+      <div><strong>9</strong><span>Partner Companies</span></div>
+      <div><strong>15–50</strong><span>Employees per booking</span></div>
+      <div><strong>24×7</strong><span>Booking availability</span></div>
+    </div>
+  </section>
+
+  <section class="section testimonials">
+    <p class="eyebrow center">Employee Reviews</p>
+    <h2 class="section-title center">What corporate teams say</h2>
+    <div class="testi-grid" id="testiGrid"></div>
+  </section>
+
+  <section class="section cta-band">
+    <h2>Ready to plan your team's next offsite?</h2>
+    <p>Log in with your corporate ID and get a full itinerary quote in under five minutes.</p>
+    <a href="#" class="btn btn-gold" data-nav="login">Get Started</a>
+  </section>
+</section>
+
+<!-- ================= ABOUT PAGE ================= -->
+<section id="about" class="screen">
+  <header class="page-header">
+    <p class="eyebrow">About TravelMate</p>
+    <h1>Built for corporate travel desks, not tourists.</h1>
+  </header>
+
+  <section class="section two-col">
+    <div>
+      <h2>Company Profile</h2>
+      <p>TravelMate is a corporate travel booking system used by employee travel desks and HR teams to plan, cost and document domestic offsites, team outings and business retreats across India.</p>
+      <h2>Mission</h2>
+      <p>To replace scattered spreadsheets and phone-call bookings with one auditable, price-transparent platform for corporate travel.</p>
+      <h2>Vision</h2>
+      <p>To become the default booking layer for every mid-size and large Indian company planning employee travel.</p>
+    </div>
+    <div>
+      <h2>Why Choose TravelMate</h2>
+      <ul class="check-list">
+        <li>Domain-restricted employee login for corporate accountability</li>
+        <li>Transparent, itemised pricing with live recalculation</li>
+        <li>GST-compliant invoices generated automatically</li>
+        <li>Admin dashboard for finance and HR reporting</li>
+        <li>Cancellation workflow with audit trail</li>
+      </ul>
+      <h2>Achievements</h2>
+      <div class="achieve-grid">
+        <div><strong>1,240+</strong><span>Bookings processed</span></div>
+        <div><strong>9</strong><span>Partner companies</span></div>
+        <div><strong>28</strong><span>States &amp; UTs covered</span></div>
+        <div><strong>4.8/5</strong><span>Average rating</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title center">Corporate Benefits</h2>
+    <div class="card-grid">
+      <div class="feature-card"><h3>Consolidated Billing</h3><p>One invoice per trip instead of scattered vendor receipts.</p></div>
+      <div class="feature-card"><h3>Policy-Aligned Booking</h3><p>Group sizes and vehicle classes map to standard corporate travel policy tiers.</p></div>
+      <div class="feature-card"><h3>Trip History</h3><p>Every employee's travel record is retained for reimbursement and audit.</p></div>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <h2 class="section-title center">Frequently Asked Questions</h2>
+    <div class="accordion" id="aboutFaq"></div>
+  </section>
+
+  <section class="section contact-block">
+    <h2 class="section-title center">Contact</h2>
+    <div class="contact-grid">
+      <div><strong>Corporate Desk</strong><p>desk@travelmate.co.in</p></div>
+      <div><strong>Support</strong><p>+91 44 4000 1234</p></div>
+      <div><strong>Office</strong><p>Anna Salai, Chennai, Tamil Nadu</p></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= EMPLOYEE LOGIN ================= -->
+<section id="login" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <p class="eyebrow">Employee Access</p>
+      <h1>Corporate Login</h1>
+      <p class="auth-sub">Only registered corporate email domains can access TravelMate.</p>
+      <form id="loginForm" novalidate>
+        <label>Employee Name
+          <input type="text" id="empNameInput" placeholder="Enter your full name" autocomplete="off" required />
+        </label>
+        <label>Employee ID
+          <input type="text" id="empIdInput" placeholder="EMP-0000" autocomplete="off" required />
+        </label>
+        <label>Corporate Email
+          <input type="email" id="empEmailInput" placeholder="name@company.com" autocomplete="off" required />
+        </label>
+        <p class="allowed-domains">Allowed domains: @zoho.com · @tcs.com · @infosys.com · @wipro.com · @hcl.com · @ibm.com · @accenture.com · @cognizant.com · @techmahindra.com</p>
+        <p id="loginError" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-gold btn-block">Login</button>
+      </form>
+      <button class="btn btn-ghost btn-block" id="fillDemoBtn">Autofill Demo Employee</button>
+      <p class="admin-link">Admin? <a href="#" data-nav="adminLogin">Go to Admin Login</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EMPLOYEE PROFILE ================= -->
+<section id="profile" class="screen">
+  <header class="page-header slim">
+    <p class="eyebrow">My Profile</p>
+    <h1 id="profileGreeting">Welcome back</h1>
+  </header>
+  <section class="section profile-layout">
+    <div class="profile-card">
+      <div class="avatar" id="profileAvatar">E</div>
+      <h2 id="profileName">—</h2>
+      <p id="profileDesignation" class="muted">—</p>
+      <div class="profile-fields">
+        <div><span>Employee ID</span><strong id="pfEmpId">—</strong></div>
+        <div><span>Corporate Email</span><strong id="pfEmail">—</strong></div>
+        <div><span>Company</span><strong id="pfCompany">—</strong></div>
+        <div><span>Department</span><strong id="pfDept">—</strong></div>
+        <div><span>Phone</span><strong id="pfPhone">—</strong></div>
+        <div><span>Joining Date</span><strong id="pfJoin">—</strong></div>
+      </div>
+      <div class="profile-actions">
+        <button class="btn btn-ghost" id="editProfileBtn">Edit Profile</button>
+        <button class="btn btn-ghost" id="changePwBtn">Change Password</button>
+      </div>
+    </div>
+    <div class="profile-stats-col">
+      <div class="stat-tiles">
+        <div class="stat-tile"><strong id="pfUpcoming">0</strong><span>Upcoming Trips</span></div>
+        <div class="stat-tile"><strong id="pfCompleted">0</strong><span>Completed Trips</span></div>
+        <div class="stat-tile"><strong id="pfCancelled">0</strong><span>Cancelled Trips</span></div>
+        <div class="stat-tile"><strong id="pfTotal">0</strong><span>Total Bookings</span></div>
+      </div>
+      <div class="current-status-card">
+        <h3>Current Booking Status</h3>
+        <p id="pfCurrentStatus">No active booking yet.</p>
+      </div>
+      <button class="btn btn-nav" data-nav="history">View Booking History</button>
+    </div>
+  </section>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section id="dashboard" class="screen">
+  <header class="page-header slim">
+    <p class="eyebrow">Dashboard</p>
+    <h1 id="dashGreeting">Good to see you</h1>
+  </header>
+
+  <section class="section dash-grid">
+    <div class="dash-card"><span class="dc-label">Upcoming Trips</span><strong id="dUpcoming">0</strong></div>
+    <div class="dash-card"><span class="dc-label">Completed Trips</span><strong id="dCompleted">0</strong></div>
+    <div class="dash-card"><span class="dc-label">Total Bookings</span><strong id="dTotal">0</strong></div>
+    <div class="dash-card"><span class="dc-label">Wishlist</span><strong id="dWishlist">0</strong></div>
+  </section>
+
+  <section class="section quick-actions">
+    <button class="qa-btn" data-nav="destinations"><span>🧭</span>Book a Trip</button>
+    <button class="qa-btn" data-nav="history"><span>🗂️</span>Booking History</button>
+    <button class="qa-btn" data-nav="profile"><span>👤</span>My Profile</button>
+    <button class="qa-btn" id="qaWishlist"><span>❤</span>Wishlist</button>
+  </section>
+
+  <section class="section two-col-uneven">
+    <div>
+      <h2>Search Destinations</h2>
+      <div class="search-row">
+        <input type="text" id="dashSearch" placeholder="Search by destination or state...">
+        <button class="btn btn-gold" id="dashSearchBtn">Search</button>
+      </div>
+      <div id="dashSearchResults" class="search-results"></div>
+
+      <h2>Notifications</h2>
+      <ul class="notif-list" id="notifList"></ul>
+    </div>
+    <div>
+      <h2>Recent Bookings</h2>
+      <div id="recentBookings" class="recent-bookings">
+        <p class="muted">No bookings yet. Start by exploring destinations.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= DESTINATIONS LIST ================= -->
+<section id="destinations" class="screen">
+  <header class="page-header slim">
+    <p class="eyebrow">Explore India</p>
+    <h1>Destinations</h1>
+  </header>
+  <section class="section">
+    <div class="dest-toolbar">
+      <input type="text" id="destSearchInput" placeholder="Search destinations or state...">
+      <div class="dest-filters" id="destFilters">
+        <button class="chip active" data-cat="All">All</button>
+        <button class="chip" data-cat="Hill Stations">Hill Stations</button>
+        <button class="chip" data-cat="Beaches & Coastal">Beaches &amp; Coastal</button>
+        <button class="chip" data-cat="Adventure & Wildlife">Adventure &amp; Wildlife</button>
+        <button class="chip" data-cat="Palaces & Heritage">Palaces &amp; Heritage</button>
+      </div>
+    </div>
+    <div class="dest-grid" id="destGrid"></div>
+  </section>
+</section>
+
+<!-- ================= DESTINATION DETAIL / BOOKING START ================= -->
+<section id="destDetail" class="screen">
+  <section class="section dest-detail-wrap" id="destDetailWrap"></section>
+</section>
+
+<!-- ================= PACKAGE BOOKING (progress flow) ================= -->
+<section id="booking" class="screen">
+  <div class="progress-bar" id="progressBar">
+    <div class="pstep active" data-step="1"><span>1</span>Trip Details</div>
+    <div class="pstep" data-step="2"><span>2</span>Vehicle</div>
+    <div class="pstep" data-step="3"><span>3</span>Hotel</div>
+    <div class="pstep" data-step="4"><span>4</span>Food</div>
+    <div class="pstep" data-step="5"><span>5</span>Payment</div>
+  </div>
+
+  <!-- Step 1: Trip details -->
+  <section class="section booking-step" id="step1">
+    <h2>Trip Details — <span id="bkDestName">—</span></h2>
+    <div class="form-grid">
+      <label>Number of Employees (15–50)
+        <input type="number" id="empCount" min="15" max="50" value="20">
+      </label>
+      <label>Trip Days (1–7)
+        <input type="number" id="tripDays" min="1" max="7" value="2">
+      </label>
+      <label>Travel Date
+        <input type="date" id="travelDate">
+      </label>
+      <label>Room Type
+        <select id="roomType">
+          <option value="Sharing (4)">Sharing (4 per room)</option>
+          <option value="Twin Sharing">Twin Sharing</option>
+          <option value="Single">Single Occupancy</option>
+        </select>
+      </label>
+    </div>
+    <p class="hint" id="vehicleHint">Recommended vehicle updates automatically based on employee count.</p>
+    <div class="step-actions"><button class="btn btn-gold" id="toStep2">Continue to Vehicle</button></div>
+  </section>
+
+  <!-- Step 2: Vehicle -->
+  <section class="section booking-step hidden" id="step2">
+    <h2>Select Vehicle</h2>
+    <div class="option-grid" id="vehicleGrid"></div>
+    <div class="step-actions">
+      <button class="btn btn-ghost" data-back="1">Back</button>
+      <button class="btn btn-gold" id="toStep3">Continue to Hotel</button>
+    </div>
+  </section>
+
+  <!-- Step 3: Hotel -->
+  <section class="section booking-step hidden" id="step3">
+    <h2>Select Hotel Category</h2>
+    <div class="option-grid" id="hotelGrid"></div>
+    <div class="step-actions">
+      <button class="btn btn-ghost" data-back="2">Back</button>
+      <button class="btn btn-gold" id="toStep4">Continue to Food</button>
+    </div>
+  </section>
+
+  <!-- Step 4: Food -->
+  <section class="section booking-step hidden" id="step4">
+    <h2>Select Food Plan</h2>
+    <div class="option-grid" id="foodGrid"></div>
+    <div class="price-summary" id="priceSummary"></div>
+    <div class="step-actions">
+      <button class="btn btn-ghost" data-back="3">Back</button>
+      <button class="btn btn-gold" id="toStep5">Continue to Payment</button>
+    </div>
+  </section>
+
+  <!-- Step 5: Payment -->
+  <section class="section booking-step hidden" id="step5">
+    <h2>Demo Payment</h2>
+    <div class="pay-layout">
+      <div class="pay-methods">
+        <div class="pm-tabs" id="pmTabs">
+          <button class="pm-tab active" data-pm="UPI">UPI</button>
+          <button class="pm-tab" data-pm="Credit Card">Credit Card</button>
+          <button class="pm-tab" data-pm="Debit Card">Debit Card</button>
+          <button class="pm-tab" data-pm="Net Banking">Net Banking</button>
+          <button class="pm-tab" data-pm="Cash">Cash</button>
+        </div>
+        <div class="pm-panel" id="pmPanel"></div>
+      </div>
+      <div class="pay-summary" id="paySummary"></div>
+    </div>
+    <div class="step-actions">
+      <button class="btn btn-ghost" data-back="4">Back</button>
+      <button class="btn btn-gold" id="payNowBtn">Pay Now (Demo)</button>
+    </div>
+  </section>
+</section>
+
+<!-- ================= INVOICE ================= -->
+<section id="invoice" class="screen">
+  <section class="section invoice-wrap">
+    <div class="invoice-card" id="invoiceCard"></div>
+    <div class="invoice-actions">
+      <button class="btn btn-gold" id="downloadPdfBtn">Download PDF</button>
+      <button class="btn btn-ghost" id="printInvoiceBtn">Print Invoice</button>
+      <button class="btn btn-ghost" id="confirmPackageBtn">Confirm Package</button>
+    </div>
+  </section>
+</section>
+
+<!-- ================= BOOKING CONFIRMATION ================= -->
+<section id="confirmation" class="screen">
+  <section class="section confirm-wrap">
+    <div class="confirm-card">
+      <div class="confirm-tick">✓</div>
+      <h1>Booking Confirmed</h1>
+      <p id="confirmText" class="muted">Your corporate trip has been booked successfully.</p>
+      <div class="confirm-ids" id="confirmIds"></div>
+      <div class="confirm-actions">
+        <button class="btn btn-gold" data-nav="history">View Booking History</button>
+        <button class="btn btn-ghost" data-nav="dashboard">Back to Dashboard</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= BOOKING HISTORY ================= -->
+<section id="history" class="screen">
+  <header class="page-header slim">
+    <p class="eyebrow">My Trips</p>
+    <h1>Booking History</h1>
+  </header>
+  <section class="section">
+    <div class="history-filters">
+      <button class="chip active" data-hf="All">All</button>
+      <button class="chip" data-hf="Upcoming">Upcoming</button>
+      <button class="chip" data-hf="Completed">Completed</button>
+      <button class="chip" data-hf="Cancelled">Cancelled</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+  </section>
+</section>
+
+<!-- ================= CANCELLATION MODAL ================= -->
+<div id="cancelModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Cancel Booking</h2>
+    <p id="cancelBookingInfo" class="muted"></p>
+    <label>Reason for cancellation
+      <select id="cancelReason">
+        <option>Change of plans</option>
+        <option>Budget constraints</option>
+        <option>Date conflict</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <p class="hint">Cancellation is only allowed before the travel date.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="closeCancelModal">Keep Booking</button>
+      <button class="btn btn-danger" id="confirmCancelBtn">Confirm Cancellation</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EDIT PROFILE MODAL ================= -->
+<div id="editProfileModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Edit Profile</h2>
+    <div class="form-grid">
+      <label>Phone Number<input type="text" id="editPhone"></label>
+      <label>Department<input type="text" id="editDept"></label>
+      <label>Designation<input type="text" id="editDesignation"></label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="closeEditProfile">Cancel</button>
+      <button class="btn btn-gold" id="saveEditProfile">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CHANGE PASSWORD MODAL (demo) ================= -->
+<div id="changePwModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Change Password (Demo)</h2>
+    <div class="form-grid">
+      <label>New Password<input type="password" id="newPw" placeholder="Minimum 6 characters"></label>
+      <label>Confirm Password<input type="password" id="confirmPw"></label>
+    </div>
+    <p id="pwError" class="form-error hidden"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="closePwModal">Cancel</button>
+      <button class="btn btn-gold" id="savePwBtn">Save Password</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADMIN LOGIN ================= -->
+<section id="adminLogin" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <p class="eyebrow">Restricted Access</p>
+      <h1>Admin Login</h1>
+      <form id="adminLoginForm" novalidate>
+        <label>Username<input type="text" id="adminUser" placeholder="admin"></label>
+        <label>Password<input type="password" id="adminPass" placeholder="admin123"></label>
+        <p id="adminLoginError" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-gold btn-block">Login as Admin</button>
+      </form>
+      <p class="admin-link"><a href="#" data-nav="landing">← Back to site</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADMIN DASHBOARD ================= -->
+<section id="adminDashboard" class="screen">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <p class="brand-mark small">Travel<span>Mate</span></p>
+      <p class="admin-role">Admin Console</p>
+      <nav class="admin-nav" id="adminNav">
+        <button class="active" data-panel="overview">Overview</button>
+        <button data-panel="employees">Employees</button>
+        <button data-panel="bookings">Bookings</button>
+        <button data-panel="cancelled">Cancelled</button>
+        <button data-panel="destinationsMgr">Destinations</button>
+        <button data-panel="hotelsMgr">Hotels</button>
+        <button data-panel="vehiclesMgr">Vehicles</button>
+        <button data-panel="packagesMgr">Packages</button>
+        <button data-panel="reports">Reports</button>
+      </nav>
+      <button class="btn btn-ghost btn-block" id="adminLogoutBtn">Logout</button>
+    </aside>
+    <div class="admin-content" id="adminContent"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-grid">
+    <div>
+      <p class="brand-mark small">Travel<span>Mate</span></p>
+      <p class="muted">Corporate employee travel booking, built for India.</p>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="#" data-nav="about">About</a>
+      <a href="#" data-nav="destinations">Destinations</a>
+      <a href="#" data-nav="login">Employee Login</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#" data-nav="about">Travel Guidelines</a>
+      <a href="#" data-nav="about">FAQ</a>
+      <a href="#" id="footerEmergency">Emergency Contacts</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p class="muted">desk@travelmate.co.in</p>
+      <p class="muted">+91 44 4000 1234</p>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2026 TravelMate Corporate Travel. Demo application — no real payments are processed.</p>
+</footer>
+
+<button id="backToTop" class="back-to-top hidden" title="Back to top">↑</button>
+
+<div id="toastRoot" class="toast-root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
